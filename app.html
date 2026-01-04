@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>HealthSync — Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand small">
+        <div class="logo-dot"></div>
+        <div>
+          <div class="brand-title">HealthSync</div>
+          <div class="brand-sub" id="helloUser">Halo!</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn ghost" id="openOnboardingBtn">Edit Profil</button>
+        <button class="btn danger" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <!-- LEFT -->
+      <div class="col left">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="kicker">Ringkasan Hari Ini</div>
+              <h2 class="h2">Dashboard</h2>
+            </div>
+            <div class="pill" id="goalPill">Goal</div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="muted">Kalori masuk</div>
+              <div class="stat-val" id="inKcal">0</div>
+              <div class="muted small">kcal</div>
+            </div>
+            <div class="stat">
+              <div class="muted">Kalori terbakar</div>
+              <div class="stat-val" id="outKcal">0</div>
+              <div class="muted small">kcal</div>
+            </div>
+            <div class="stat">
+              <div class="muted">Sisa kalori</div>
+              <div class="stat-val" id="remainKcal">0</div>
+              <div class="muted small" id="targetKcalText">Target: -</div>
+            </div>
+            <div class="stat">
+              <div class="muted">Langkah</div>
+              <div class="stat-val" id="stepsVal">0</div>
+              <div class="muted small">hari ini</div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="muted small">Kepatuhan hari ini</div>
+            <div class="progress">
+              <div class="progress-bar" id="complianceBar"></div>
+            </div>
+            <div class="muted small" id="complianceText">-</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="h3">Progress Mingguan</h3>
+            <div class="muted small">Kalori masuk vs terbakar</div>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="weekChart" height="120"></canvas>
+          </div>
+          <div class="muted small" id="weekInsight">-</div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="col right">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="h3">Food Scanner</h3>
+            <div class="muted small">Upload foto makanan (mock) atau input manual</div>
+          </div>
+
+          <div class="scanner">
+            <div class="preview" id="previewBox">
+              <div class="muted">Preview</div>
+            </div>
+
+            <div class="scanner-actions">
+              <input type="file" id="foodFile" accept="image/*" class="file"/>
+              <button class="btn primary" id="processBtn">Proses (Mock)</button>
+              <button class="btn ghost" id="manualBtn">Input Manual</button>
+            </div>
+
+            <div class="estimate">
+              <div class="tile">
+                <div class="muted small">Kalori</div>
+                <div class="tile-val" id="estKcal">-</div>
+              </div>
+              <div class="tile">
+                <div class="muted small">Protein</div>
+                <div class="tile-val" id="estProtein">-</div>
+              </div>
+              <div class="tile">
+                <div class="muted small">Karbo</div>
+                <div class="tile-val" id="estCarbs">-</div>
+              </div>
+              <div class="tile">
+                <div class="muted small">Lemak</div>
+                <div class="tile-val" id="estFat">-</div>
+              </div>
+            </div>
+
+            <button class="btn success full" id="addToLogBtn" disabled>Tambah ke Log</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="h3">AI Rekomendasi Hari Ini</h3>
+            <div class="muted small">Update realtime berdasarkan log & aktivitas</div>
+          </div>
+          <div class="coach" id="coachBox">-</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="h3">Meal Log</h3>
+            <div class="muted small">Tambah / edit / hapus catatan makan</div>
+          </div>
+          <div id="mealList" class="list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="h3">Workout Plan</h3>
+            <div class="muted small">Rekomendasi workout sesuai goal & kondisi</div>
+          </div>
+
+          <div class="workout-tools">
+            <div class="row">
+              <label class="label inline">Input langkah</label>
+              <input class="input small" type="number" id="stepsInput" min="0" placeholder="4310"/>
+              <button class="btn ghost" id="saveStepsBtn">Simpan</button>
+            </div>
+          </div>
+
+          <div id="workoutList" class="list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Onboarding Modal -->
+  <div class="modal" id="onboardingModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="h3">Profil & Target</h3>
+        <button class="btn ghost" id="closeOnboardingBtn">Tutup</button>
+      </div>
+
+      <form id="onboardingForm" class="form grid2">
+        <div>
+          <label class="label">Nama</label>
+          <input class="input" id="nameInput" required/>
+        </div>
+
+        <div>
+          <label class="label">Umur</label>
+          <input class="input" id="ageInput" type="number" min="10" max="90" required/>
+        </div>
+
+        <div>
+          <label class="label">Gender</label>
+          <select class="input" id="genderInput" required>
+            <option value="male">Laki-laki</option>
+            <option value="female">Perempuan</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="label">Level Aktivitas</label>
+          <select class="input" id="activityInput" required>
+            <option value="sedentary">Sedentary</option>
+            <option value="light">Light</option>
+            <option value="moderate">Moderate</option>
+            <option value="active">Active</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="label">Tinggi (cm)</label>
+          <input class="input" id="heightInput" type="number" min="120" max="220" required/>
+        </div>
+
+        <div>
+          <label class="label">Berat (kg)</label>
+          <input class="input" id="weightInput" type="number" min="30" max="200" required/>
+        </div>
+
+        <div class="span2">
+          <label class="label">Goal</label>
+          <select class="input" id="goalInput" required>
+            <option value="cut">Turun Berat (Cut)</option>
+            <option value="recomp">Body Recomposition</option>
+            <option value="bulk">Bulking</option>
+          </select>
+        </div>
+
+        <div class="span2">
+          <button class="btn primary full" type="submit">Simpan Profil</button>
+          <p class="muted small">Target kalori dihitung otomatis (TDEE) dan disesuaikan goal.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
