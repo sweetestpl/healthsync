@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>HealthSync — Login</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <div class="brand-title">HealthSync</div>
+          <div class="brand-sub">Smart Nutrition & Workout Coach</div>
+        </div>
+      </div>
+
+      <h1 class="h1">Masuk</h1>
+      <p class="muted">Login untuk mulai tracking makanan, aktivitas, dan progres.</p>
+
+      <form id="loginForm" class="form">
+        <label class="label">Email</label>
+        <input class="input" type="email" id="email" placeholder="nama@email.com" required />
+
+        <label class="label">Password</label>
+        <input class="input" type="password" id="password" placeholder="••••••••" required />
+
+        <button class="btn primary" type="submit">Login</button>
+
+        <div class="divider"><span>atau</span></div>
+        <button class="btn ghost" type="button" id="demoBtn">Masuk sebagai Demo</button>
+      </form>
+
+      <p class="foot muted">Tip: untuk demo, klik “Masuk sebagai Demo”.</p>
+    </div>
+  </div>
+
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
